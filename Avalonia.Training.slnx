@@ -2,6 +2,7 @@
   <Folder Name="/misc/">
     <File Path="Directory.Build.props" />
     <File Path="dotnet-tools.json" />
+    <File Path="README.md" />
     <File Path="Settings.XamlStyler" />
   </Folder>
   <Folder Name="/misc/.husky/">
