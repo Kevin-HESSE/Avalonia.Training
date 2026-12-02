@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace Avalonia.Training.ToDo.Views;
+namespace Training.Avalonia.Tutorial.Views;
 
 public partial class MainWindow : Window
 {

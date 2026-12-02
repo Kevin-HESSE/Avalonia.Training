@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace Avalonia.Training.ToDo;
+namespace Training.Avalonia.ToDo;
 
 sealed class Program
 {

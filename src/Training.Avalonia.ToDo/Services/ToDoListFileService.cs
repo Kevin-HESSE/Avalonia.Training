@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Avalonia.Training.ToDo.Models;
+using Training.Avalonia.ToDo.Models;
 
-namespace Avalonia.Training.ToDo.Services;
+namespace Training.Avalonia.ToDo.Services;
 
 public static class ToDoListFileService
 {

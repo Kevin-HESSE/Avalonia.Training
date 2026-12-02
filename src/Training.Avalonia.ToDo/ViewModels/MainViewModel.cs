@@ -1,11 +1,11 @@
 using System;
 using System.Collections.ObjectModel;
 using Avalonia.Controls;
-using Avalonia.Training.ToDo.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Training.Avalonia.ToDo.Models;
 
-namespace Avalonia.Training.ToDo.ViewModels;
+namespace Training.Avalonia.ToDo.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
