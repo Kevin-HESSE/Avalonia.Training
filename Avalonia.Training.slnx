@@ -9,6 +9,7 @@
     <File Path=".husky/task-runner.json" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/Avalonia.Training.ToDo/Avalonia.Training.ToDo.csproj" />
     <Project Path="src/Avalonia.Training.Tutorial/Avalonia.Training.Tutorial.csproj" />
   </Folder>
 </Solution>
