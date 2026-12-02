@@ -1,0 +1,74 @@
+﻿<Window x:Class="Avalonia.Training.ToDo.Views.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:Avalonia.Training.ToDo.ViewModels"
+        Title="ToDo Applications"
+        Width="400"
+        Height="600"
+        d:DesignHeight="600"
+        d:DesignWidth="400"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        mc:Ignorable="d">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Border Padding="16">
+        <DockPanel x:Name="Root">
+            <TextBlock Classes="h1"
+                       DockPanel.Dock="Top"
+                       Text="Basic ToDo List" />
+            <Border DockPanel.Dock="Bottom">
+                <Grid ColumnDefinitions="*, Auto">
+                    <!--  <TextBox Grid.Column="0"  -->
+                    <!--  Margin="0,0,8,0"  -->
+                    <!--  Text="{Binding TodoItemField}" />  -->
+                    <!--  <Button Grid.Column="1"  -->
+                    <!--  Command="{Binding AddNewItemCommand}"  -->
+                    <!--  Content="Create" />  -->
+                    <!--  or  -->
+                    <TextBox Grid.Column="0" Text="{Binding TodoItemField}">
+                        <TextBox.InnerRightContent>
+                            <Button Command="{Binding AddNewItemCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <PathIcon Data="{StaticResource AcceptIconData}" Foreground="Green" />
+                                    <TextBlock VerticalAlignment="Center" Text="Create" />
+                                </StackPanel>
+                            </Button>
+                        </TextBox.InnerRightContent>
+                        <TextBox.KeyBindings>
+                            <KeyBinding Command="{Binding AddNewItemCommand}" Gesture="Enter" />
+                        </TextBox.KeyBindings>
+                    </TextBox>
+
+                </Grid>
+            </Border>
+
+            <ScrollViewer x:Name="ToDoViewer" Margin="0,16">
+                <ItemsControl ItemsSource="{Binding TodoItems}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,8"
+                                  ColumnDefinitions="* Auto"
+                                  ColumnSpacing="8">
+                                <CheckBox Grid.Column="0"
+                                          Classes="todoItem"
+                                          Content="{Binding Title}"
+                                          IsChecked="{Binding IsCompleted}" />
+                                <Button Grid.Column="1"
+                                        Command="{Binding #ToDoViewer.((vm:MainViewModel)DataContext)?.RemoveItemCommand}"
+                                        CommandParameter="{Binding}">
+                                    <PathIcon Data="{DynamicResource DeleteIconData}" Foreground="Red" />
+                                </Button>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</Window>

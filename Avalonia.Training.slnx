@@ -2,6 +2,7 @@
   <Folder Name="/misc/">
     <File Path="Directory.Build.props" />
     <File Path="dotnet-tools.json" />
+    <File Path="README.md" />
     <File Path="Settings.XamlStyler" />
   </Folder>
   <Folder Name="/misc/.husky/">
@@ -9,6 +10,7 @@
     <File Path=".husky/task-runner.json" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/Avalonia.Training.ToDo/Avalonia.Training.ToDo.csproj" />
     <Project Path="src/Avalonia.Training.Tutorial/Avalonia.Training.Tutorial.csproj" />
   </Folder>
 </Solution>
