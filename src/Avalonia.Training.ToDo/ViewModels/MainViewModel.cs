@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using Avalonia.Controls;
 using Avalonia.Training.ToDo.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -13,12 +14,20 @@ public partial class MainViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(AddNewItemCommand))]
     public partial string TodoItemField { get; set; } = string.Empty;
 
-    public ObservableCollection<TodoItem> TodoItems { get; set; } = [
-        new TodoItem { Id = Guid.NewGuid(), Title = "Learn Avalonia", IsCompleted = false },
-        new TodoItem { Id = Guid.NewGuid(), Title = "Finish the basic Avalonia Tutorial", IsCompleted = true },
-        new TodoItem { Id = Guid.NewGuid(), Title = "Build a Todo App", IsCompleted = false },
-        new TodoItem { Id = Guid.NewGuid(), Title = "Build a Music App", IsCompleted = false },
-    ];
+    public ObservableCollection<TodoItem> TodoItems { get; } = [];
+
+    public MainViewModel()
+    {
+        if (Design.IsDesignMode)
+        {
+            TodoItems = [
+                new TodoItem { Id = Guid.NewGuid(), Title = "Learn Avalonia", IsCompleted = false },
+                new TodoItem { Id = Guid.NewGuid(), Title = "Finish the basic Avalonia Tutorial", IsCompleted = true },
+                new TodoItem { Id = Guid.NewGuid(), Title = "Build a Todo App", IsCompleted = false },
+                new TodoItem { Id = Guid.NewGuid(), Title = "Build a Music App", IsCompleted = false },
+            ];
+        }
+    }
     
     [RelayCommand]
     private void RemoveItem(TodoItem item)
