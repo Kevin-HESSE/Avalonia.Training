@@ -1,0 +1,18 @@
+<Project>
+
+  <!-- Installe les outils dotnet locaux et active les hooks Husky.Net au restore.
+       Désactivable avec la variable d'environnement HUSKY=0 (ex. en CI). -->
+  <Target Name="Husky"
+          BeforeTargets="Restore;CollectPackageReferences"
+          Condition="'$(HUSKY)' != '0' And Exists('$(MSBuildThisFileDirectory).git')">
+    <Exec Command="dotnet tool restore"
+          WorkingDirectory="$(MSBuildThisFileDirectory)"
+          StandardOutputImportance="Low"
+          StandardErrorImportance="High" />
+    <Exec Command="dotnet husky install"
+          WorkingDirectory="$(MSBuildThisFileDirectory)"
+          StandardOutputImportance="Low"
+          StandardErrorImportance="High" />
+  </Target>
+
+</Project>

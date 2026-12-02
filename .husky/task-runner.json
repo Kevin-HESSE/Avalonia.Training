@@ -1,0 +1,12 @@
+{
+   "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+   "tasks": [
+      {
+         "name": "xamlstyler",
+         "group": "pre-commit",
+         "command": "dotnet",
+         "args": [ "xstyler", "-c", "Settings.XamlStyler", "-f", "${staged}" ],
+         "include": ["**/*.xaml", "**/*.axaml"]
+      }
+   ]
+}
