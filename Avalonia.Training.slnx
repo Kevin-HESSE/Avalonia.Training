@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Avalonia.Training.Tutorial/Avalonia.Training.Tutorial.csproj" />
+  </Folder>
+</Solution>
