@@ -4,23 +4,48 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:Avalonia.Training.ToDo.ViewModels"
-        Title="Avalonia.Training.ToDo"
-        d:DesignHeight="450"
-        d:DesignWidth="800"
+        Title="ToDo Applications"
+        Width="400"
+        Height="600"
+        d:DesignHeight="600"
+        d:DesignWidth="400"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
         mc:Ignorable="d">
 
     <Design.DataContext>
-        <!--
-            This only sets the DataContext for the previewer in an IDE,
-            to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs)
-        -->
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <TextBox HorizontalAlignment="Center"
-             VerticalAlignment="Center"
-             Text="{Binding Greeting}" />
+    <DockPanel>
+        <Border Padding="8" DockPanel.Dock="Bottom">
+            <Grid ColumnDefinitions="*, Auto">
+                <TextBox Grid.Column="0"
+                         Margin="0,0,8,0"
+                         Text="{Binding TodoItemField}" />
+                <Button Grid.Column="1"
+                        Command="{Binding AddNewItemCommand}"
+                        Content="Create" />
+            </Grid>
+        </Border>
 
+        <ScrollViewer Name="ToDoViewer" Padding="16">
+            <ItemsControl ItemsSource="{Binding TodoItems}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="Auto * Auto">
+                            <CheckBox Grid.Column="0" IsChecked="{Binding IsCompleted}" />
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding Title}" />
+                            <Button Grid.Column="2"
+                                    Command="{Binding #ToDoViewer.((vm:MainViewModel)DataContext)?.RemoveItemCommand}"
+                                    CommandParameter="{Binding}"
+                                    Content="Delete" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
 </Window>
