@@ -1,12 +1,13 @@
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Avalonia.Training.ToDo.Services;
-using Avalonia.Training.ToDo.ViewModels;
-using Avalonia.Training.ToDo.Views;
+using Training.Avalonia.ToDo.Services;
+using Training.Avalonia.ToDo.ViewModels;
+using Training.Avalonia.ToDo.Views;
 
-namespace Avalonia.Training.ToDo;
+namespace Training.Avalonia.ToDo;
 
 public partial class App : Application
 {

@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Avalonia.Training.ToDo.ViewModels;
+namespace Training.Avalonia.ToDo.ViewModels;
 
 public abstract class ViewModelBase : ObservableObject
 {

@@ -1,7 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Avalonia.Training.Tutorial.ViewModels;
+namespace Training.Avalonia.Tutorial.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {

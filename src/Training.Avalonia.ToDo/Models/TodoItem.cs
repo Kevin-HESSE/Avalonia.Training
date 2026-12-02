@@ -1,6 +1,6 @@
 using System;
 
-namespace Avalonia.Training.ToDo.Models;
+namespace Training.Avalonia.ToDo.Models;
 
 public class TodoItem
 {

@@ -19,7 +19,7 @@ Ce dépôt contient des exemples et des exercices issus principalement du site o
 
 ### Tutorial — Convertisseur de température
 
-📁 `src/Avalonia.Training.Tutorial`
+📁 `src/Training.Avalonia.Tutorial`
 
 L'application convertit les degrés Celsius en degrés Fahrenheit au fur et à mesure de la saisie.
 
@@ -45,12 +45,12 @@ L'application convertit les degrés Celsius en degrés Fahrenheit au fur et à m
 **Lancer le projet**
 
 ```bash
-dotnet run --project src/Avalonia.Training.Tutorial
+dotnet run --project src/Training.Avalonia.Tutorial
 ```
 
 ### Basic ToDo — Liste de tâches
 
-📁 `src/Avalonia.Training.ToDo`
+📁 `src/Training.Avalonia.ToDo`
 
 L'application gère une liste de tâches : on peut en ajouter, les cocher quand elles sont terminées et les supprimer.
 
@@ -93,5 +93,5 @@ Les tâches sont enregistrées dans `<ApplicationData>/Avalonia.BaseToDo/data.js
 **Lancer le projet**
 
 ```bash
-dotnet run --project src/Avalonia.Training.ToDo
+dotnet run --project src/Training.Avalonia.ToDo
 ```
